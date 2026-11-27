@@ -1,13 +1,11 @@
-# Define here the models for your scraped items
-#
-# See documentation in:
-# https://docs.scrapy.org/en/latest/topics/items.html
+"""Items for PEP parse project."""
 
-from dataclasses import dataclass
+import scrapy
 
 
-@dataclass
-class PepParseItem:
-    # define the fields for your item here like:
-    # name: str | None = None
-    pass
+class PepParseItem(scrapy.Item):
+    """PEP parse Item."""
+
+    number = scrapy.Field()
+    name = scrapy.Field()
+    status = scrapy.Field()

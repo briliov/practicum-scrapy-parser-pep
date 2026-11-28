@@ -13,21 +13,25 @@ class PepSpider(scrapy.Spider):
 
     name = 'pep'
     allowed_domains = ['peps.python.org']
-    start_urls = ['https://peps.python.org/']
+    start_urls = ['https://python.org']
 
     def parse(self, response: Response) -> Iterator[Any]:
         """Follow link to numerical index page."""
         numerical_link = response.css(
             'section#numerical-index p a::attr(href)'
         ).get()
-        if numerical_link:
-            yield response.follow(
-                numerical_link, callback=self.parse_numerical_index
-            )
+        if not numerical_link:
+            raise ValueError('Numerical index link not found.')
+        yield response.follow(
+            numerical_link, callback=self.parse_numerical_index
+        )
 
     def parse_numerical_index(self, response: Response) -> Iterator[Any]:
         """Parse all PEP links from numerical index table."""
-        for tr in response.css('table.pep-zero-table tbody tr'):
+        rows = response.css('table.pep-zero-table tbody tr')
+        if not rows:
+            raise ValueError('PEP table on numerical index page not found.')
+        for tr in rows:
             next_page = tr.css('td a::attr(href)').get()
             if next_page:
                 yield response.follow(next_page, callback=self.parse_pep)
@@ -35,9 +39,13 @@ class PepSpider(scrapy.Spider):
     def parse_pep(self, response: Response) -> Iterator[PepParseItem]:
         """Parse PEP page details."""
         status = response.css('dt:contains("Status") + dd abbr::text').get()
+        if not status:
+            raise ValueError(f'Status not found on {response.url}.')
+
         title = response.css('h1.page-title::text').get()
         match = re.search(r'PEP\s+(\d+)\s+[–-]\s+(.+)', title or '')
         if not match:
-            return
+            raise ValueError(f'Could not parse title: {title!r}.')
+
         number, name = match.groups()
         yield PepParseItem(number=number, name=name, status=status)

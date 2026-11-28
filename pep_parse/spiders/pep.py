@@ -20,14 +20,15 @@ class PepSpider(scrapy.Spider):
     def parse(self, response: Response) -> Iterator[Any]:
         """Follow link to numerical index page."""
         numerical_link = response.css(
-            'section#numerical-index p a::attr(href)'
+            'section#numerical-index p a::attr(href)',
         ).get()
         if not numerical_link:
             raise ValueError(
-                f'Numerical index link ({numerical_link}) not found.'
+                f'Numerical index link ({numerical_link}) not found.',
             )
         yield response.follow(
-            numerical_link, callback=self.parse_numerical_index
+            numerical_link,
+            callback=self.parse_numerical_index,
         )
 
     def parse_numerical_index(self, response: Response) -> Iterator[Any]:

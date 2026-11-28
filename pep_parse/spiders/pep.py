@@ -13,7 +13,7 @@ class PepSpider(scrapy.Spider):
 
     name = 'pep'
     allowed_domains = ['peps.python.org']
-    start_urls = ['https://python.org']
+    start_urls = ['https://peps.python.org/']
 
     def parse(self, response: Response) -> Iterator[Any]:
         """Follow link to numerical index page."""
@@ -21,7 +21,9 @@ class PepSpider(scrapy.Spider):
             'section#numerical-index p a::attr(href)'
         ).get()
         if not numerical_link:
-            raise ValueError('Numerical index link not found.')
+            raise ValueError(
+                f'Numerical index link ({numerical_link}) not found.'
+            )
         yield response.follow(
             numerical_link, callback=self.parse_numerical_index
         )
@@ -33,8 +35,9 @@ class PepSpider(scrapy.Spider):
             raise ValueError('PEP table on numerical index page not found.')
         for tr in rows:
             next_page = tr.css('td a::attr(href)').get()
-            if next_page:
-                yield response.follow(next_page, callback=self.parse_pep)
+            if not next_page:
+                raise ValueError(f'Next page ({next_page}) not found.')
+            yield response.follow(next_page, callback=self.parse_pep)
 
     def parse_pep(self, response: Response) -> Iterator[PepParseItem]:
         """Parse PEP page details."""

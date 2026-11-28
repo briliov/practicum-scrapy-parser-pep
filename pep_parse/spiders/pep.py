@@ -17,7 +17,7 @@ class PepSpider(scrapy.Spider):
     allowed_domains = ['peps.python.org']
     start_urls = ['https://peps.python.org/']
 
-    def parse(self, response: Response) -> Iterator[Any]:
+    def parse(self, response: Response, **kwargs: Any) -> Iterator[Any]:
         """Follow link to numerical index page."""
         numerical_link = response.css(
             'section#numerical-index p a::attr(href)',

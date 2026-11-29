@@ -20,11 +20,14 @@ ITEM_PIPELINES = {
     'pep_parse.pipelines.PepParsePipeline': 300,
 }
 
-
 FEEDS = {
     'results/pep_%(time)s.csv': {
         'format': 'csv',
-        'fields': ['number', 'name', 'status'],
+        'fields': {
+            'number': 'Номер',
+            'name': 'Название',
+            'status': 'Статус',
+        },
         'overwrite': True,
     }
 }

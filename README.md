@@ -17,7 +17,7 @@
 ## Project links
 
 * **Repository:** [briliov/scrapy_parser_pep](https://github.com/briliov/scrapy_parser_pep)
-* **Target Source:** [peps.python.org](https://python.org)
+* **Target Source:** [peps.python.org](https://peps.python.org)
 
 ## Tech Stack & Architecture
 

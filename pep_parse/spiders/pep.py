@@ -47,8 +47,9 @@ class PepSpider(scrapy.Spider):
         status = response.css('dt:contains("Status") + dd abbr::text').get()
         if not status:
             raise ValueError(f'Status not found on {response.url}.')
-
-        title = response.css('h1.page-title::text').get()
+        title = (
+            response.xpath('string(//h1[@class="page-title"])').get().strip()
+        )
         match = re.search(r'PEP\s+(\d+)\s+[–-]\s+(.+)', title or '')
         if not match:
             raise ValueError(f'Could not parse title: {title!r}.')

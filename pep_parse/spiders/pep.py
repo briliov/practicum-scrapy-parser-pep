@@ -15,7 +15,7 @@ class PepSpider(scrapy.Spider):
 
     name = 'pep'
     allowed_domains = ['peps.python.org']
-    start_urls = ['https://peps.python.org/']
+    start_urls = [f'https://{domain}/' for domain in allowed_domains]
 
     def parse(self, response: Response, **kwargs: Any) -> Iterator[Any]:
         """Follow link to numerical index page."""

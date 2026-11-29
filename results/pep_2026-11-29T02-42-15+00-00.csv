@@ -1,4 +1,4 @@
-number,name,status
+Номер,Название,Статус
 279,The enumerate() built-in function,Final
 278,Universal Newline Support,Final
 277,Unicode file name support for Windows NT,Final
@@ -106,6 +106,7 @@ number,name,status
 847,Problem Details for the Simple Repository API,Accepted
 846,Docstrings for Type Aliases,Draft
 845,Leading-Dot Value Patterns for match statements,Draft
+844,public and private builtins,Draft
 843,Export Statement for DRY Re-exports,Draft
 842,Module Exports,Withdrawn
 841,Adding Frozen Syntax to Optimize Immutable Types,Draft
@@ -133,7 +134,7 @@ number,name,status
 818,Adding the Core of the Pyodide Foreign Function Interface to Python,Draft
 817,Wheel Variants: Beyond Platform Tags,Draft
 816,WASI Support,Active
-815,Deprecate ,Final
+815,Deprecate RECORD.jws and RECORD.p7s,Final
 814,Add frozendict built-in type,Final
 813,The Pretty Print Protocol,Draft
 811,Defining Python Security Response Team membership and responsibilities,Active
@@ -148,7 +149,7 @@ number,name,status
 802,Display Syntax for the Empty Set,Draft
 801,Reserved,Active
 800,Disjoint bases in the type system,Final
-799,A dedicated ,Final
+799,A dedicated profiling package for organizing Python profiling tools,Final
 798,Unpacking in Comprehensions,Final
 797,Shared Object Proxies,Rejected
 794,Import Name Metadata,Accepted
@@ -160,11 +161,11 @@ number,name,status
 788,Protecting the C API from Interpreter Finalization,Final
 787,Safer subprocess usage using t-strings,Deferred
 786,Precision and modulo-precision flag format specifiers for integer fields,Draft
-785,New methods for easier handling of ,Draft
+785,New methods for easier handling of ExceptionGroups,Draft
 784,Adding Zstandard to the standard library,Final
 783,Emscripten Packaging,Accepted
 782,Add PyBytesWriter C API,Final
-781,Make ,Draft
+781,Make TYPE_CHECKING a built-in constant,Draft
 780,ABI features as environment markers,Draft
 779,Criteria for supported status for free-threaded Python,Final
 778,Supporting Symlinks in Wheels,Deferred
@@ -187,7 +188,7 @@ number,name,status
 761,Deprecating PGP signatures for CPython artifacts,Active
 760,No More Bare Excepts,Withdrawn
 759,External Wheel Hosting,Withdrawn
-758,Allow ,Final
+758,Allow except and except* expressions without parentheses,Final
 757,C API to import-export Python integers,Final
 756,Add PyUnicode_Export() and PyUnicode_Import() C functions,Withdrawn
 755,Implicit namespace policy for PyPI,Withdrawn
@@ -206,6 +207,7 @@ number,name,status
 742,Narrowing types with TypeIs,Final
 741,Python Configuration C API,Final
 740,Index support for digital attestations,Final
+739,build-details.json 1.0 — a static description file for Python build details,Accepted
 738,Adding Android as a supported platform,Final
 737,C API to format a type fully qualified name,Final
 736,Shorthand syntax for keyword arguments at invocation,Rejected
@@ -218,7 +220,7 @@ number,name,status
 729,Typing governance process,Active
 728,TypedDict with Typed Extra Items,Final
 727,Documentation in Annotated Metadata,Withdrawn
-726,Module ,Rejected
+726,Module __setattr__ and __delattr__,Rejected
 725,Specifying external dependencies in pyproject.toml,Draft
 724,Stricter Type Guards,Withdrawn
 723,Inline script metadata,Final
@@ -297,7 +299,7 @@ number,name,status
 648,Extensible customizations of the interpreter at startup,Rejected
 647,User-Defined Type Guards,Final
 646,Variadic Generics,Final
-645,Allow writing optional types as ,Withdrawn
+645,Allow writing optional types as x?,Withdrawn
 644,Require OpenSSL 1.1.1 or newer,Final
 643,Metadata for Package Source Distributions,Final
 642,Explicit Pattern Syntax for Structural Pattern Matching,Rejected
@@ -314,7 +316,7 @@ number,name,status
 631,Dependency specification in pyproject.toml based on PEP 508,Superseded
 630,Isolating Extension Modules,Final
 629,Versioning PyPI’s Simple API,Final
-628,Add ,Final
+628,Add math.tau,Final
 627,Recording installed projects,Final
 626,Precise line numbers for debugging and other tools.,Final
 625,Filename of a Source Distribution,Final
@@ -338,7 +340,7 @@ number,name,status
 607,Reducing CPython’s Feature Delivery Latency,Final
 606,Python Compatibility Version,Rejected
 605,A rolling feature release stream for CPython,Rejected
-604,Allow writing union types as ,Final
+604,Allow writing union types as X | Y,Final
 603,Adding a frozenmap type to collections,Draft
 602,Annual Release Cycle for Python,Active
 601,Forbid return/break/continue breaking out of finally,Rejected
@@ -443,6 +445,7 @@ number,name,status
 502,String Interpolation - Extended Discussion,Rejected
 501,General purpose template literal strings,Withdrawn
 500,A protocol for delegating datetime methods to their tzinfo implementations,Rejected
+499,python -m foo should also bind 'foo' in sys.modules,Deferred
 498,Literal String Interpolation,Final
 497,A standard mechanism for backward compatibility,Rejected
 496,Environment Markers,Rejected
@@ -594,7 +597,7 @@ number,name,status
 349,Allow str() to return unicode strings,Rejected
 348,Exception Reorganization for Python 3.0,Rejected
 347,Migrating the Python CVS to Subversion,Final
-346,User Defined (”,Withdrawn
+346,User Defined (”with”) Statements,Withdrawn
 345,Metadata for Python Software Packages 1.2,Superseded
 344,Exception Chaining and Embedded Tracebacks,Superseded
 343,The “with” Statement,Final
@@ -679,7 +682,7 @@ number,name,status
 247,API for Cryptographic Hash Functions,Final
 246,Object Adaptation,Rejected
 245,Python Interface Syntax,Rejected
-244,The ,Rejected
+244,The directive statement,Rejected
 243,Module Repository Upload Mechanism,Withdrawn
 242,Numeric Kinds,Withdrawn
 241,Metadata for Python Software Packages,Superseded
@@ -700,7 +703,7 @@ number,name,status
 226,Python 2.1 Release Schedule,Final
 225,Elementwise/Objectwise Operators,Rejected
 224,Attribute Docstrings,Rejected
-223,Change the Meaning of ,Final
+223,Change the Meaning of \x Escapes,Final
 222,Web Library Enhancements,Deferred
 221,Import As,Final
 220,"Coroutines, Generators, Continuations",Rejected

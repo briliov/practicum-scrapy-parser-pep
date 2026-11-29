@@ -1,5 +1,7 @@
 """Settings for PEP project."""
 
+from .constants import FIELD_NAME, FIELD_NUMBER, FIELD_STATUS
+
 BOT_NAME = 'pep_parse'
 
 SPIDER_MODULES = ['pep_parse.spiders']
@@ -16,6 +18,10 @@ DOWNLOADER_MIDDLEWARE_RESPONSE_EXCEPTIONS = True
 FEED_EXPORT_ENCODING = 'utf-8'
 FEED_MODE = 'create'
 
+FEED_EXPORTERS = {
+    'csv': 'pep_parse.exporters.PepCsvItemExporter',
+}
+
 ITEM_PIPELINES = {
     'pep_parse.pipelines.PepParsePipeline': 300,
 }
@@ -23,11 +29,11 @@ ITEM_PIPELINES = {
 FEEDS = {
     'results/pep_%(time)s.csv': {
         'format': 'csv',
-        'fields': {
-            'number': 'Номер',
-            'name': 'Название',
-            'status': 'Статус',
-        },
+        'fields': [
+            FIELD_NUMBER,
+            FIELD_NAME,
+            FIELD_STATUS,
+        ],
         'overwrite': True,
     }
 }

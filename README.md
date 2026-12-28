@@ -1,6 +1,10 @@
 # Scrapy PEP Parser
 
 <!-- TECH_STACK:START layout="inline" -->
+<p>
+  <a href="https://github.com/briliov?tab=repositories&topic=python"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/python.svg" alt="PYTHON" vspace="4" hspace="3"></a>
+  <a href="https://github.com/briliov?tab=repositories&topic=pytest"><img src="https://raw.githubusercontent.com/briliov/gh-readme-hub/master/assets/badges/pytest.svg" alt="PYTEST" vspace="4" hspace="3"></a>
+</p>
 <!-- TECH_STACK:END -->
 
 **Scrapy PEP Parser**: an asynchronous web scraper built on the Scrapy framework to collect Python Enhancement Proposals (PEP) documentation from `peps.python.org`, aggregate status statistics, and export structured CSV reports.
